@@ -1,4 +1,4 @@
-// See the top of jupyterlab-markus-extension.test.ts for why PageConfig is
+// See the top of markus-jupyter-extension.test.ts for why PageConfig is
 // mocked rather than imported for real.
 jest.mock('@jupyterlab/coreutils', () => ({
   PageConfig: {

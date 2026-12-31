@@ -83,7 +83,7 @@ c.Spawner.env_keep = [
 # Kubernetes required. Run this config via `uv run jupyterhub` (not bare
 # `jupyterhub`) so the spawned `jupyterhub-singleuser` process inherits the
 # same PATH uv sets up, and so it resolves to this project's own .venv
-# (where both `jupyterlab` and `jupyterlab_markus_extension` are installed)
+# (where both `jupyterlab` and `markus_jupyter_extension` are installed)
 # rather than some other Python on the system.
 c.JupyterHub.spawner_class = PortableLocalProcessSpawner
 

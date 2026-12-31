@@ -1,50 +1,90 @@
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+    "hatch-nodejs-version>=0.3.2",
+    "jupyter-builder>=1.2.0,<2",
+]
+build-backend = "hatchling.build"
+
 [project]
 name = "markus-jupyter-extension"
-version = "0.1.4"
-description = "Jupyter extension for integration with MarkUs"
+version = "1.0.0"
+description = "JupyterLab extension to submit notebooks to MarkUs"
 readme = "README.md"
 maintainers = [
-    { name = "David Liu", email="david@cs.toronto.edu" }
+    { name = "David Liu", email = "david@cs.toronto.edu" }
 ]
-requires-python = ">=3.10,<3.12"
+requires-python = ">=3.10"
 classifiers = [
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab",
+    "Framework :: Jupyter :: JupyterLab :: 4",
+    "Framework :: Jupyter :: JupyterLab :: Extensions",
+    "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
 ]
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
-dependencies = [
-    "notebook~=6.4",
-]
+dependencies = []
 
 [project.urls]
 "Homepage" = "https://github.com/MarkUsProject/markus-jupyter-extension"
 "Bug Tracker" = "https://github.com/MarkUsProject/markus-jupyter-extension/issues"
 
-[project.optional-dependencies]
-jupyterlab = [
-    "jupyterlab>=4.5.1",
-]
-
-[build-system]
-requires = ["setuptools", "wheel"]
-build-backend = "setuptools.build_meta"
-
 [dependency-groups]
 dev = [
-  "pre-commit",
+    "jupyterlab>=4",
+    "jupyter-builder>=1.2.0",
+    "jupyterhub>=5",
+    "pre-commit",
 ]
 
+[tool.hatch.version]
+source = "nodejs"
 
-[tool.setuptools.data-files]
-"share/jupyter/nbextensions/markus-jupyter-extension" = [
-    "markus_jupyter_extension/static/extension.js",
+[tool.hatch.build.targets.sdist]
+artifacts = ["markus_jupyter_extension/labextension"]
+only-include = [
+    "markus_jupyter_extension",
+    "schema",
+    "src",
+    "style",
+    "CHANGELOG.md",
+    "hatch_build_hooks.py",
+    "install.json",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "tsconfig.json",
 ]
 
-"share/jupyter/nbextensions/markus-jupyter-extension/assets" = [
-    "markus_jupyter_extension/static/assets/markus.ico",
-]
+[tool.hatch.build.targets.wheel]
+only-include = ["markus_jupyter_extension"]
 
-"etc/jupyter/nbconfig/notebook.d" = [
-    "jupyter-config/nbconfig/notebook.d/markus_jupyter_extension.json",
+[tool.hatch.build.targets.wheel.shared-data]
+"markus_jupyter_extension/labextension" = "share/jupyter/labextensions/markus-jupyter-extension"
+"install.json" = "share/jupyter/labextensions/markus-jupyter-extension/install.json"
+
+[tool.hatch.build.hooks.jupyter-builder]
+dependencies = [
+    "hatch-jupyter-builder>=0.5",
 ]
+build-function = "hatch_jupyter_builder.npm_builder"
+ensured-targets = [
+    "markus_jupyter_extension/labextension/package.json"
+]
+skip-if-exists = ["markus_jupyter_extension/labextension/static/style.js"]
+
+[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
+build_cmd = "build:prod"
+npm = ["pnpm"]
+
+[tool.hatch.build.hooks.jupyter-builder.editable-build-kwargs]
+build_cmd = "build"
+npm = ["pnpm"]
+source_dir = "src"
+build_dir = "markus_jupyter_extension/labextension"
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build_hooks.py"

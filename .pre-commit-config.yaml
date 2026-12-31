@@ -6,13 +6,13 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
 
-  # Runs the Prettier version pinned in jupyterlab-markus-extension/package.json,
+  # Runs the Prettier version pinned in package.json,
   # so the hook, editors, and the command line all format identically. Requires
-  # `pnpm install` in jupyterlab-markus-extension/ first.
+  # `pnpm install` first.
   - repo: local
     hooks:
       - id: prettier
         name: prettier
-        entry: node jupyterlab-markus-extension/node_modules/prettier/bin/prettier.cjs --write --ignore-unknown
+        entry: node node_modules/prettier/bin/prettier.cjs --write --ignore-unknown
         language: system
         types: [text]

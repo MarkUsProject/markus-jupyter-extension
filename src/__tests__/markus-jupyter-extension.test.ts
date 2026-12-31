@@ -44,7 +44,7 @@ import {
   reportSuccess,
   selectSubmissionTarget,
   submitWithSessionRetry
-} from '../jupyterlab-markus-extension';
+} from '../markus-jupyter-extension';
 
 import { invalidateSession } from '../session';
 
