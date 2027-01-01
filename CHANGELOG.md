@@ -2,8 +2,6 @@
 
 ## [unreleased]
 
-## [1.0.0]
-
 This release replaces the classic Jupyter Notebook extension with a new JupyterLab extension, published under the same package name.
 
 - Replaced the classic Notebook (`notebook` 6.x) extension with a JupyterLab 4 extension. Classic Notebook is no longer supported.
