@@ -1,5 +1,5 @@
 {
   "packageManager": "python",
-  "packageName": "jupyterlab-markus-extension",
+  "packageName": "markus-jupyter-extension",
   "uninstallInstructions": "Remove the labextension files or reinstall the package."
 }

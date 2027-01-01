@@ -35,7 +35,7 @@ const ACTION_PREFIX = 'markus';
 const ACTION_NAME = 'markus_submit';
 const COMMAND_ID = `${ACTION_PREFIX}:${ACTION_NAME}`;
 const SUBMIT_LABEL = 'Submit to MarkUs';
-const PLUGIN_ID = 'jupyterlab-markus-extension:plugin';
+const PLUGIN_ID = 'markus-jupyter-extension:plugin';
 const MARKUS_URL_KEY = 'markusUrl';
 const TRUSTED_ORIGINS_KEY = 'trustedOrigins';
 
@@ -554,7 +554,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
     settingRegistry: ISettingRegistry,
     palette: ICommandPalette | null
   ) => {
-    console.log('JupyterLab extension jupyterlab-markus-extension is activated.');
+    console.log('JupyterLab extension markus-jupyter-extension is activated.');
 
     // Detect presence of JupyterHub identity, which is required for this extension.
     const hasHubIdentity = Boolean(PageConfig.getOption('hubUser'));

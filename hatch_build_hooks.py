@@ -13,20 +13,20 @@ class CleanStaleInstallJsonHook(BuildHookInterface):
     build output.
 
     `jupyter-builder develop --overwrite` symlinks
-    `<env>/share/jupyter/labextensions/jupyterlab-markus-extension` directly
-    at `jupyterlab_markus_extension/labextension/`. Any later editable
+    `<env>/share/jupyter/labextensions/markus-jupyter-extension` directly
+    at `markus_jupyter_extension/labextension/`. Any later editable
     install that writes the `install.json` shared-data file through that
     symlink plants a stray copy inside the source tree, which then collides
     with the top-level `install.json` mapped to the same wheel destination
     on the next build:
 
         ValueError: A second file is being added to the wheel archive at
-        the same path: .../labextensions/jupyterlab-markus-extension/install.json
+        the same path: .../labextensions/markus-jupyter-extension/install.json
 
     Clearing it here, before hatchling's file selection runs, keeps builds
     reproducible regardless of what a previous dev install left behind.
     """
 
     def initialize(self, _version, _build_data):
-        stray = Path(self.root) / "jupyterlab_markus_extension" / "labextension" / "install.json"
+        stray = Path(self.root) / "markus_jupyter_extension" / "labextension" / "install.json"
         stray.unlink(missing_ok=True)
