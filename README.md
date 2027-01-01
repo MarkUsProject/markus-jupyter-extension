@@ -97,7 +97,7 @@ If you are actively developing the TypeScript source, you can watch and recompil
 pnpm run watch
 ```
 
-Note that `pnpm run watch` only recompiles `lib/`; it does not re-run the webpack/rspack bundling step, so after a source change you still need to re-run the `jupyter-builder build` command above (or the `pnpm run build` script, which does the same thing) before the browser will see it.
+Note that `pnpm run watch` only recompiles `lib/`; it does not re-run the webpack/rspack bundling step, so after a source change you still need to re-run `pnpm run build` before the browser will see it.
 
 Next, tell JupyterLab where to find the built extension. This only needs to be done once per fresh `uv sync`/virtual environment:
 
@@ -301,6 +301,13 @@ Build for production:
 pnpm run build:prod
 ```
 
+Build the Python packages (sdist and wheel) into `dist/`. The Python build does not run the JavaScript build, so always run the production build first:
+
+```bash
+pnpm run build:prod
+uv build
+```
+
 Clean generated files:
 
 ```bash
@@ -374,7 +381,7 @@ uv run jupyter-builder develop . --overwrite
 If it's listed but stale, rebuild the extension:
 
 ```bash
-uv run jupyter-builder build --development True .
+pnpm run build
 ```
 
 Then restart JupyterHub.
