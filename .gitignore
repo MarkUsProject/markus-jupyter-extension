@@ -161,7 +161,7 @@ cython_debug/
 
 # Node
 node_modules/
-labextension/
+/data/
 *.tsbuildinfo
 
 # Local JupyterHub dev instance (see jupyterhub_config.py) -- runtime

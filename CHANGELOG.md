@@ -11,4 +11,5 @@ This release replaces the classic Jupyter Notebook extension with a new JupyterL
 - Removed the `notebook` dependency and the `jupyterlab` extra
 - Removed the upper bound on the Python version (now 3.10+)
 - Consolidated project configuration into `pyproject.toml` and to use uv
+- Switched the build backend from hatchling to uv-build. Building the package now requires running `pnpm run build:prod` first.
 - Renamed source directory to `markus_jupyter_extension` (replaced hyphens with underscores)
