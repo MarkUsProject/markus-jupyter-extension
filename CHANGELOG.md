@@ -13,3 +13,4 @@ This release replaces the classic Jupyter Notebook extension with a new JupyterL
 - Consolidated project configuration into `pyproject.toml` and to use uv
 - Switched the build backend from hatchling to uv-build. Building the package now requires running `pnpm run build:prod` first.
 - Renamed source directory to `markus_jupyter_extension` (replaced hyphens with underscores)
+- Added GitHub Actions workflows to run the test suite and to publish to PyPI on release
