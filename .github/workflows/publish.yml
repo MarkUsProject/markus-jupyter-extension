@@ -1,0 +1,42 @@
+name: Publish markus-jupyter-extension package to PyPI
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  run:
+    name: Publish package
+    if: startsWith(github.ref, 'refs/tags/') # only publish to PyPI on tag pushes
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+    permissions:
+      id-token: write # IMPORTANT: this permission is mandatory for trusted publishing
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+      - name: Install Python
+        run: uv python install
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+      # The project itself can't be installed until the labextension has been built into data/
+      - name: Install Python build dependencies
+        run: uv sync --locked --no-install-project
+      # uv build does not run the JavaScript build, so this must come first
+      - name: Build the labextension
+        run: pnpm run build:prod
+      - name: Build the package
+        run: uv build
+      - name: Publish
+        run: uv publish
